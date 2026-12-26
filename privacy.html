@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadence Privacy Policy / 隐私政策</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.7; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+    .meta { opacity: 0.7; font-size: 14px; margin-bottom: 24px; }
+    .card { padding: 16px 20px; border-radius: 14px; background: rgba(99, 102, 241, 0.08); margin: 16px 0; }
+    hr { border: none; border-top: 1px solid rgba(128,128,128,0.25); margin: 40px 0; }
+  </style>
+</head>
+<body>
+  <h1>Cadence 隐私政策</h1>
+  <p class="meta">生效日期：2026-12-26 · 适用应用：Cadence (app.cadence.musicplatform)</p>
+
+  <div class="card">
+    <strong>核心原则：</strong>Cadence 无需注册账号、不投放广告、不进行跨 App 追踪。你的个人听歌记录、音乐资料库快照、歌单明细、收藏书签、音乐里程碑、歌单追更基线与迁移额度<strong>全部仅保存在你的设备本地</strong>，绝不上传开发者服务器。
+  </div>
+
+  <h2>1. 本地处理的数据</h2>
+  <ul>
+    <li><strong>音乐资料库与听歌统计：</strong>经你授权后，Cadence 在设备本地通过 Apple MediaPlayer / MusicKit 读取资料库元数据，并在本地 SQLite 数据库生成听歌快照、历史榜单、洞察与里程碑。</li>
+    <li><strong>歌单迁移与截图 OCR：</strong>CSV/TXT 文件解析、相册截图文字识别（Apple Vision）与本地歌单导出备份完全在设备本地完成，你的相册图片和本地曲目明细不会上传开发者服务器。</li>
+    <li><strong>小组件与分享扩展：</strong>主 App 仅通过本机 App Group 容器与桌面/锁屏小组件及分享扩展共享必要摘要。</li>
+  </ul>
+
+  <h2>2. 第三方服务与网络请求</h2>
+  <ul>
+    <li><strong>Apple 服务（MusicKit 与 StoreKit 2）：</strong>曲库搜索、歌单写入、订阅与购买状态校验直接由你的设备与 Apple 通信，开发者无法获取你的 Apple 用户令牌或支付信息。</li>
+    <li><strong>公开内容与外链解析（Supabase）：</strong>Cadence 使用 Supabase 提供只读的公开精选歌单、海报模板静态资源，以及仅在你主动提交公开 Spotify/YouTube 歌单链接时进行临时解析。解析请求结束后即丢弃链接与曲目数据，运行日志仅记录平台类型、耗时与错误码。</li>
+    <li><strong>可选推送通知（APNs / OneSignal）：</strong>仅在发行配置启用远程推送且你主动授权通知后，才会同步设备推送令牌（APNs Device Token）及语言/地区分组标签用于投递运营通知，不关联个人身份、不用于追踪。你可随时在系统设置或应用设置中关闭。</li>
+  </ul>
+
+  <h2>3. 数据控制与删除</h2>
+  <p>你可以随时在应用「设置」中清理云端缓存、导出或恢复本地听歌归档，或通过系统设置撤回音乐资料库/相册/通知权限。卸载 Cadence 将彻底删除设备本地保存的全部数据。</p>
+
+  <h2>4. 联系我们</h2>
+  <p>如有隐私相关问题，请通过 <a href="support.html">支持页面</a> 联系开发者。</p>
+
+  <hr />
+
+  <h1>Cadence Privacy Policy</h1>
+  <p class="meta">Effective Date: December 26, 2026 · App: Cadence (app.cadence.musicplatform)</p>
+
+  <div class="card">
+    <strong>Core Principle:</strong> Cadence requires no account, displays no ads, and performs no cross-app tracking. Your listening snapshots, charts, bookmarks, milestones, watchlist baselines, and transfer quotas stay strictly on your device and are never uploaded to developer servers.
+  </div>
+
+  <h2>1. On-Device Data Processing</h2>
+  <ul>
+    <li><strong>Music Library &amp; Stats:</strong> With your permission, Cadence reads library metadata locally via Apple MediaPlayer and MusicKit to compute listening snapshots, historical charts, insights, and milestones in an on-device SQLite database.</li>
+    <li><strong>Playlist Transfer &amp; Screenshot OCR:</strong> CSV/TXT parsing, on-device Apple Vision OCR on selected screenshots, Taste Match comparisons, and playlist/library exports run entirely on your device. Selected photos and local track lists are never uploaded.</li>
+    <li><strong>Widgets &amp; Share Extension:</strong> Data shared with Home/Lock Screen widgets and the Share Extension stays within your device's local App Group container.</li>
+  </ul>
+
+  <h2>2. Network Services</h2>
+  <ul>
+    <li><strong>Apple Services (MusicKit &amp; StoreKit 2):</strong> Catalog searches, playlist writes, and purchase verification communicate directly with Apple. We never access your Apple user tokens or payment details.</li>
+    <li><strong>Public Content &amp; Link Resolution (Supabase):</strong> Supabase serves read-only curated playlists and seasonal poster assets, and temporarily resolves public Spotify/YouTube playlist URLs only when submitted by you. Submitted URLs and track lists are discarded immediately after the request; diagnostic logs store only provider, latency, and error code.</li>
+    <li><strong>Optional Push Notifications (APNs / OneSignal):</strong> Only if enabled in a release build and explicitly authorized by you, your APNs device token along with language and region tags are sent to deliver notifications. They are not linked to your identity and are not used for tracking.</li>
+  </ul>
+
+  <h2>3. Your Choices &amp; Deletion</h2>
+  <p>You can clear cached public assets, export/restore local backups, or revoke system permissions anytime in Settings. Deleting the Cadence app removes all local records stored on your device.</p>
+
+  <h2>4. Contact</h2>
+  <p>For privacy inquiries, please visit our <a href="support.html">Support Page</a>.</p>
+</body>
+</html>
