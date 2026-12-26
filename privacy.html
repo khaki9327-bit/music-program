@@ -1,74 +1,392 @@
-<!doctype html>
-<html lang="zh-Hans">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cadence Privacy Policy / 隐私政策</title>
+  <title>Cadence — Privacy Policy</title>
+  <meta name="description" content="Cadence (Apple Music Companion) Privacy Policy — Local-first, no account required, zero tracking." />
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.7; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    h2 { font-size: 20px; margin-top: 28px; }
-    .meta { opacity: 0.7; font-size: 14px; margin-bottom: 24px; }
-    .card { padding: 16px 20px; border-radius: 14px; background: rgba(99, 102, 241, 0.08); margin: 16px 0; }
-    hr { border: none; border-top: 1px solid rgba(128,128,128,0.25); margin: 40px 0; }
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #515154;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #4f46e5;
+      --badge-bg: rgba(79, 70, 229, 0.1);
+      --badge-text: #4f46e5;
+      --pill-bg: rgba(0, 0, 0, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #818cf8;
+        --badge-bg: rgba(129, 140, 248, 0.18);
+        --badge-text: #a5b4fc;
+        --pill-bg: rgba(255, 255, 255, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--pill-bg);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-switcher button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switcher button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    section.card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+    section.card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    section.card p + p {
+      margin-top: 8px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    [data-locale] { display: none; }
+    [data-locale].active { display: block; }
   </style>
 </head>
 <body>
-  <h1>Cadence 隐私政策</h1>
-  <p class="meta">生效日期：2026-12-26 · 适用应用：Cadence (app.cadence.musicplatform)</p>
+  <div class="container">
+    <header>
+      <a class="brand" href="./index.html">
+        <span class="brand-icon" aria-hidden="true">C</span>
+        <span>Cadence</span>
+      </a>
+      <nav class="lang-switcher" aria-label="Language switcher">
+        <button type="button" class="active" data-lang-btn="en" onclick="setLang('en')">English</button>
+        <button type="button" data-lang-btn="zh-Hans" onclick="setLang('zh-Hans')">简体中文</button>
+        <button type="button" data-lang-btn="zh-Hant" onclick="setLang('zh-Hant')">繁體中文</button>
+      </nav>
+    </header>
 
-  <div class="card">
-    <strong>核心原则：</strong>Cadence 无需注册账号、不投放广告、不进行跨 App 追踪。你的个人听歌记录、音乐资料库快照、歌单明细、收藏书签、音乐里程碑、歌单追更基线与迁移额度<strong>全部仅保存在你的设备本地</strong>，绝不上传开发者服务器。
+    <!-- Simplified Chinese -->
+    <main data-locale="zh-Hans">
+      <div class="hero">
+        <span class="badge">App Store 隐私声明：未收集数据</span>
+        <h1>Cadence 隐私政策</h1>
+        <div class="meta">生效日期：2026 年 12 月 26 日 · 适用应用：Cadence（Apple Music 统计与歌单迁移伴侣）</div>
+        <p class="intro">Cadence 采用本地优先架构，无需注册账号，不含广告，也不包含任何第三方数据分析或跨 App 追踪 SDK。我们不会收集、出售或共享您的个人听歌数据。</p>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>1. 本地优先的数据存储</h2>
+          <p>您的听歌快照、本周/本月/历史榜单、音乐里程碑、歌单收藏、歌单追更基线、迁移任务记录与免费额度账本均仅保存在设备本地 SQLite 数据库中（并通过本机 App Group 共享给桌面/锁屏小组件与系统分享扩展）。这些数据绝不会上传至任何开发者服务器。</p>
+        </section>
+
+        <section class="card">
+          <h2>2. Apple Music 与媒体资料库权限</h2>
+          <p>在您明确授权媒体资料库与 Apple Music 权限后，Cadence 在设备端通过 Apple MediaPlayer 与 MusicKit 框架读取资料库曲目元数据用于本地统计，并直接与 Apple 通信完成曲库搜索、30 秒试听与歌单写入。开发者无法获取您的 Apple 用户令牌或账号凭据。</p>
+        </section>
+
+        <section class="card">
+          <h2>3. 设备端截图 OCR、海报导出与本地归档</h2>
+          <p>歌单截图文字识别（Apple Vision）、透明贴纸 PNG 与高清海报渲染、双人音乐契合度（Taste Match）比对，以及 CSV/TXT/JSON 歌单导出和 <code>.cadencebackup</code> 换机归档均完全在设备本地执行，您选择的相册图片与本地歌单明细不会离开您的设备。</p>
+        </section>
+
+        <section class="card">
+          <h2>4. 公开精选内容与外链临时解析</h2>
+          <p>Cadence 从公开只读内容源获取编辑精选歌单与节日海报静态资源。仅当您主动粘贴公开的 Spotify 或 YouTube / YouTube Music 歌单链接并点击解析时，该链接才会发送至边缘函数进行临时解析；解析请求结束后链接与曲目列表即刻丢弃、不落库，运行诊断日志仅记录平台类型、耗时与错误码。</p>
+        </section>
+
+        <section class="card">
+          <h2>5. StoreKit 2 应用内购买与订阅</h2>
+          <p>年度订阅（Cadence Pro）、永久 Pro 买断、节日模板包以及恢复购买均由 Apple StoreKit 2 直接在设备端处理并完成加密签名验证。Cadence 不会收集或保存您的支付方式、账单地址或 Apple ID 信息。</p>
+        </section>
+
+        <section class="card">
+          <h2>6. 本地提醒、数据控制与联系我们</h2>
+          <p>每周日 20:00 的周报提醒为设备本地通知，您可随时在应用「设置」或系统设置中开关通知、清理公开内容缓存或撤回资料库/相册权限；卸载 Cadence 将彻底删除设备本地保存的全部记录。</p>
+          <p>如对本隐私政策有任何疑问，请通过 <a href="./support.html">技术支持页面</a> 或发送邮件至 <a href="mailto:khaki9327@gmail.com">khaki9327@gmail.com</a> 联系开发者。</p>
+        </section>
+
+        <section class="card">
+          <h2>7. 政策更新</h2>
+          <p>如未来版本新增功能涉及隐私说明调整，我们将在此页面公布更新内容并修订生效日期。</p>
+        </section>
+      </div>
+
+      <footer>
+        <span>© 2026 Cadence · Apple Music Companion</span>
+        <div class="footer-links">
+          <a href="./support.html">技术支持</a>
+          <a href="./index.html">应用首页</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 标准使用条款 (EULA)</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Traditional Chinese -->
+    <main data-locale="zh-Hant">
+      <div class="hero">
+        <span class="badge">App Store 隱私聲明：未收集資料</span>
+        <h1>Cadence 隱私政策</h1>
+        <div class="meta">生效日期：2026 年 12 月 26 日 · 適用應用：Cadence（Apple Music 統計與歌單遷移伴侶）</div>
+        <p class="intro">Cadence 採用本地優先架構，無需註冊帳號，不含廣告，亦不包含任何第三方資料分析或跨 App 追蹤 SDK。我們不會收集、出售或共享您的個人聽歌資料。</p>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>1. 本地優先的資料儲存</h2>
+          <p>您的聽歌快照、本週／本月／歷史榜單、音樂里程碑、歌單收藏、歌單追更基線、遷移任務紀錄與免費額度帳本均僅儲存在裝置本地 SQLite 資料庫中（並透過本機 App Group 與桌面／鎖定畫面小工具及系統分享擴充共享）。這些資料絕不會上傳至任何開發者伺服器。</p>
+        </section>
+
+        <section class="card">
+          <h2>2. Apple Music 與媒體資料庫權限</h2>
+          <p>在您明確授予媒體資料庫與 Apple Music 權限後，Cadence 於裝置端透過 Apple MediaPlayer 與 MusicKit 框架讀取資料庫曲目中繼資料以進行本地統計，並直接與 Apple 通訊完成曲庫搜尋、30 秒試聽與歌單寫入。開發者無法取得您的 Apple 使用者權杖或帳號憑證。</p>
+        </section>
+
+        <section class="card">
+          <h2>3. 裝置端截圖 OCR、海報匯出與本地備份</h2>
+          <p>歌單截圖文字辨識（Apple Vision）、透明貼紙 PNG 與高畫質海報渲染、雙人音樂契合度（Taste Match）比對，以及 CSV/TXT/JSON 歌單匯出和 <code>.cadencebackup</code> 換機歸檔均完全在裝置本地執行，您選擇的相簿圖片與本地歌單明細不會離開您的裝置。</p>
+        </section>
+
+        <section class="card">
+          <h2>4. 公開精選內容與外鏈臨時解析</h2>
+          <p>Cadence 從公開唯讀內容源取得編輯精選歌單與節日海報靜態資源。僅當您主動貼上公開的 Spotify 或 YouTube / YouTube Music 歌單連結並點擊解析時，該連結才會傳送至邊緣函式進行臨時解析；解析請求結束後連結與曲目清單即刻丟棄、不寫入資料庫，執行診斷日誌僅記錄平台類型、耗時與錯誤碼。</p>
+        </section>
+
+        <section class="card">
+          <h2>5. StoreKit 2 App 內購買與訂閱</h2>
+          <p>年度訂閱（Cadence Pro）、永久 Pro 買斷、節日模板包以及回復購買均由 Apple StoreKit 2 直接於裝置端處理並完成加密簽章驗證。Cadence 不會收集或保存您的付款方式、帳單地址或 Apple ID 資訊。</p>
+        </section>
+
+        <section class="card">
+          <h2>6. 本地提醒、資料控制與聯絡我們</h2>
+          <p>每週日 20:00 的週報提醒為裝置本地通知，您可隨時於應用程式「設定」或系統設定中開關通知、清理公開內容快取或撤回資料庫／相簿權限；移除 Cadence 將徹底刪除裝置本地保存的全部紀錄。</p>
+          <p>若對本隱私政策有任何疑問，請透過 <a href="./support.html">技術支援頁面</a> 或寄信至 <a href="mailto:khaki9327@gmail.com">khaki9327@gmail.com</a> 聯絡開發者。</p>
+        </section>
+
+        <section class="card">
+          <h2>7. 政策更新</h2>
+          <p>若未來版本新增功能涉及隱私說明調整，我們將在此頁面公布更新內容並修訂生效日期。</p>
+        </section>
+      </div>
+
+      <footer>
+        <span>© 2026 Cadence · Apple Music Companion</span>
+        <div class="footer-links">
+          <a href="./support.html">技術支援</a>
+          <a href="./index.html">應用首頁</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 標準使用條款 (EULA)</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- English -->
+    <main data-locale="en" class="active">
+      <div class="hero">
+        <span class="badge">App Store Privacy Label: Data Not Collected</span>
+        <h1>Cadence Privacy Policy</h1>
+        <div class="meta">Effective Date: December 26, 2026 · App: Cadence (Apple Music Companion)</div>
+        <p class="intro">Cadence is built local-first with no user accounts, no ads, and zero third-party analytics or ad tracking SDKs. We do not collect, sell, or share your personal listening data.</p>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>1. Local-First Data Storage</h2>
+          <p>Your listening snapshots, weekly/monthly/all-time charts, music milestones, playlist bookmarks, watchlist baselines, transfer history, and free quota ledger are stored strictly on your device in a local SQLite database and shared local App Group container (for Home/Lock Screen widgets and the Share Extension). This data is never uploaded to any developer-operated server.</p>
+        </section>
+
+        <section class="card">
+          <h2>2. Apple Music &amp; Media Library Access</h2>
+          <p>When you grant Media Library and Apple Music permissions, Cadence reads library metadata locally via Apple MediaPlayer and MusicKit to compute listening statistics, and communicates directly with Apple for catalog searches, 30-second audio previews, and playlist writes. The developer never accesses your Apple user tokens or account credentials.</p>
+        </section>
+
+        <section class="card">
+          <h2>3. On-Device Screenshot OCR, Posters &amp; Local Backups</h2>
+          <p>Playlist screenshot recognition (Apple Vision OCR), HD poster and transparent PNG sticker rendering, Taste Match comparisons, and CSV/TXT/JSON or <code>.cadencebackup</code> exports run entirely on-device. Your selected photos and local track lists never leave your device.</p>
+        </section>
+
+        <section class="card">
+          <h2>4. Public Curated Content &amp; Ephemeral Link Resolution</h2>
+          <p>Cadence fetches read-only editorial curated playlists and seasonal poster assets from public storage. Only when you explicitly submit a public Spotify or YouTube / YouTube Music playlist URL is that link sent to an edge function for temporary resolution. Submitted URLs and resolved track lists are discarded immediately after the request and never stored; diagnostic logs record only provider, latency, and error code.</p>
+        </section>
+
+        <section class="card">
+          <h2>5. StoreKit 2 Purchases &amp; Subscriptions</h2>
+          <p>Annual Cadence Pro subscriptions, Lifetime Pro unlocks, seasonal poster packs, and purchase restorations are processed and cryptographically verified directly on-device via Apple StoreKit 2. Cadence does not collect or store payment details or Apple ID credentials.</p>
+        </section>
+
+        <section class="card">
+          <h2>6. Local Reminders, Your Choices &amp; Contact</h2>
+          <p>Weekly Sunday 8 PM report reminders are scheduled locally on your device. You can toggle notifications, clear cached public assets, export/restore local backups, or revoke Media Library/Photos permissions anytime in Settings. Deleting Cadence removes all local records stored on your device.</p>
+          <p>Questions about this policy? Visit our <a href="./support.html">Support Page</a> or contact the developer at <a href="mailto:khaki9327@gmail.com">khaki9327@gmail.com</a>.</p>
+        </section>
+
+        <section class="card">
+          <h2>7. Policy Updates</h2>
+          <p>We may update this Privacy Policy if future features require changes. Any updates will be published on this page with a revised effective date.</p>
+        </section>
+      </div>
+
+      <footer>
+        <span>© 2026 Cadence · Apple Music Companion</span>
+        <div class="footer-links">
+          <a href="./support.html">Support</a>
+          <a href="./index.html">Home</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard Terms of Use (EULA)</a>
+        </div>
+      </footer>
+    </main>
   </div>
 
-  <h2>1. 本地处理的数据</h2>
-  <ul>
-    <li><strong>音乐资料库与听歌统计：</strong>经你授权后，Cadence 在设备本地通过 Apple MediaPlayer / MusicKit 读取资料库元数据，并在本地 SQLite 数据库生成听歌快照、历史榜单、洞察与里程碑。</li>
-    <li><strong>歌单迁移与截图 OCR：</strong>CSV/TXT 文件解析、相册截图文字识别（Apple Vision）与本地歌单导出备份完全在设备本地完成，你的相册图片和本地曲目明细不会上传开发者服务器。</li>
-    <li><strong>小组件与分享扩展：</strong>主 App 仅通过本机 App Group 容器与桌面/锁屏小组件及分享扩展共享必要摘要。</li>
-  </ul>
+  <script>
+    function resolveInitialLang() {
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = params.get('lang');
+      if (queryLang === 'zh-Hans' || queryLang === 'zh-Hant' || queryLang === 'en') {
+        return queryLang;
+      }
+      return 'en';
+    }
 
-  <h2>2. 第三方服务与网络请求</h2>
-  <ul>
-    <li><strong>Apple 服务（MusicKit 与 StoreKit 2）：</strong>曲库搜索、歌单写入、订阅与购买状态校验直接由你的设备与 Apple 通信，开发者无法获取你的 Apple 用户令牌或支付信息。</li>
-    <li><strong>公开内容与外链解析（Supabase）：</strong>Cadence 使用 Supabase 提供只读的公开精选歌单、海报模板静态资源，以及仅在你主动提交公开 Spotify/YouTube 歌单链接时进行临时解析。解析请求结束后即丢弃链接与曲目数据，运行日志仅记录平台类型、耗时与错误码。</li>
-    <li><strong>可选推送通知（APNs / OneSignal）：</strong>仅在发行配置启用远程推送且你主动授权通知后，才会同步设备推送令牌（APNs Device Token）及语言/地区分组标签用于投递运营通知，不关联个人身份、不用于追踪。你可随时在系统设置或应用设置中关闭。</li>
-  </ul>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      var sections = document.querySelectorAll('[data-locale]');
+      sections.forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-locale') === lang);
+      });
+      var buttons = document.querySelectorAll('[data-lang-btn]');
+      buttons.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+      });
+    }
 
-  <h2>3. 数据控制与删除</h2>
-  <p>你可以随时在应用「设置」中清理云端缓存、导出或恢复本地听歌归档，或通过系统设置撤回音乐资料库/相册/通知权限。卸载 Cadence 将彻底删除设备本地保存的全部数据。</p>
-
-  <h2>4. 联系我们</h2>
-  <p>如有隐私相关问题，请通过 <a href="support.html">支持页面</a> 联系开发者。</p>
-
-  <hr />
-
-  <h1>Cadence Privacy Policy</h1>
-  <p class="meta">Effective Date: December 26, 2026 · App: Cadence (app.cadence.musicplatform)</p>
-
-  <div class="card">
-    <strong>Core Principle:</strong> Cadence requires no account, displays no ads, and performs no cross-app tracking. Your listening snapshots, charts, bookmarks, milestones, watchlist baselines, and transfer quotas stay strictly on your device and are never uploaded to developer servers.
-  </div>
-
-  <h2>1. On-Device Data Processing</h2>
-  <ul>
-    <li><strong>Music Library &amp; Stats:</strong> With your permission, Cadence reads library metadata locally via Apple MediaPlayer and MusicKit to compute listening snapshots, historical charts, insights, and milestones in an on-device SQLite database.</li>
-    <li><strong>Playlist Transfer &amp; Screenshot OCR:</strong> CSV/TXT parsing, on-device Apple Vision OCR on selected screenshots, Taste Match comparisons, and playlist/library exports run entirely on your device. Selected photos and local track lists are never uploaded.</li>
-    <li><strong>Widgets &amp; Share Extension:</strong> Data shared with Home/Lock Screen widgets and the Share Extension stays within your device's local App Group container.</li>
-  </ul>
-
-  <h2>2. Network Services</h2>
-  <ul>
-    <li><strong>Apple Services (MusicKit &amp; StoreKit 2):</strong> Catalog searches, playlist writes, and purchase verification communicate directly with Apple. We never access your Apple user tokens or payment details.</li>
-    <li><strong>Public Content &amp; Link Resolution (Supabase):</strong> Supabase serves read-only curated playlists and seasonal poster assets, and temporarily resolves public Spotify/YouTube playlist URLs only when submitted by you. Submitted URLs and track lists are discarded immediately after the request; diagnostic logs store only provider, latency, and error code.</li>
-    <li><strong>Optional Push Notifications (APNs / OneSignal):</strong> Only if enabled in a release build and explicitly authorized by you, your APNs device token along with language and region tags are sent to deliver notifications. They are not linked to your identity and are not used for tracking.</li>
-  </ul>
-
-  <h2>3. Your Choices &amp; Deletion</h2>
-  <p>You can clear cached public assets, export/restore local backups, or revoke system permissions anytime in Settings. Deleting the Cadence app removes all local records stored on your device.</p>
-
-  <h2>4. Contact</h2>
-  <p>For privacy inquiries, please visit our <a href="support.html">Support Page</a>.</p>
+    setLang(resolveInitialLang());
+  </script>
 </body>
 </html>
